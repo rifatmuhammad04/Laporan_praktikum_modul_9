@@ -6,17 +6,21 @@ for i in range(n):
     stok[barang] = int(jumlah)
 
 m = int(input())
+hasil = []
 
 for i in range(m):
     barang, jumlah = input().split()
     jumlah = int(jumlah)
 
     if barang not in stok:
-        print("Barang", barang, "tidak ada")
+        hasil.append(f"Barang {barang} tidak ada")
     elif stok[barang] < jumlah:
-        print("Stok", barang, "tidak cukup")
+        hasil.append(f"Stok {barang} tidak cukup")
     else:
         stok[barang] -= jumlah
-        print(f"Terjual {barang} {jumlah}, sisa {stok[barang]}")
+        hasil.append(f"Terjual {barang} {jumlah}, sisa {stok[barang]}")
+
+for h in hasil:
+    print(h)
 
 print("Stok akhir :", stok)
